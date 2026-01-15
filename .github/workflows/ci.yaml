@@ -1,0 +1,38 @@
+on: [push]
+name: CI checks
+jobs:
+  formatting:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Python 3.8
+        uses: actions/setup-python@v4
+        with:
+            python-version: 3.8
+
+      - uses: actions/checkout@v3
+      - run: pip install .[dev]
+      - run: ./ci_formatting.sh --check
+
+  linting:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Python 3.8
+        uses: actions/setup-python@v4
+        with:
+            python-version: 3.8
+
+      - uses: actions/checkout@v3
+      - run: pip install .[dev]
+      - run: ./ci_linting.sh
+
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Set up Python 3.8
+        uses: actions/setup-python@v4
+        with:
+            python-version: 3.8
+
+      - uses: actions/checkout@v3
+      - run: pip install .[test]
+      - run: ./ci_run_pytest.sh
